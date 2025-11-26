@@ -1,0 +1,98 @@
+﻿<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>项目列表</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f2f5;
+            color: #333;
+            text-align: center;
+        }
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #1a73e8;
+            margin-bottom: 30px;
+            font-size: 2em;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        .project-list {
+            list-style: none;
+            padding: 0;
+        }
+        .project-list li {
+            margin-bottom: 15px;
+        }
+        .project-list a {
+            display: block;
+            padding: 15px 20px;
+            text-decoration: none;
+            color: #ffffff;
+            background-color: #4285f4;
+            border-radius: 8px;
+            transition: background-color 0.3s, transform 0.1s;
+            font-weight: bold;
+            font-size: 1.1em;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .project-list a:hover {
+            background-color: #3b78e7;
+            transform: translateY(-2px);
+        }
+        .project-list a:active {
+            transform: translateY(0);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        /* 为不同的项目添加一些颜色区分 */
+        .project-list li:nth-child(1) a { background-color: #ea4335; } /* 贪吃蛇 */
+        .project-list li:nth-child(2) a { background-color: #fbbc05; } /* 星球大战 */
+        .project-list li:nth-child(3) a { background-color: #34a853; } /* 智绘计算器 */
+        .project-list li:nth-child(4) a { background-color: #4285f4; } /* 中国象棋 */
+        .project-list li:nth-child(5) a { background-color: #7c4dff; } /* 五子棋 */
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 项目列表 🚀</h1>
+        <ul class="project-list">
+            <li>
+                <a href="https://ycmister.github.io/SnakeDrive/" target="_blank">
+                    贪吃蛇 (SnakeDrive)
+                </a>
+            </li>
+            <li>
+                <a href="https://ycmister.github.io/StarWarsGame/" target="_blank">
+                    星球大战 (StarWarsGame)
+                </a>
+            </li>
+            <li>
+                <a href="https://ycmister.github.io/plotcalculator2/" target="_blank">
+                    智绘计算器 (PlotCalculator2)
+                </a>
+            </li>
+            <li>
+                <a href="https://ycmister.github.io/Chinese-chess/" target="_blank">
+                    中国象棋 (Chinese-chess)
+                </a>
+            </li>
+            <li>
+                <a href="https://ycmister.github.io/Gomoku/" target="_blank">
+                    五子棋 (Gomoku)
+                </a>
+            </li>
+        </ul>
+    </div>
+</body>
+</html>
