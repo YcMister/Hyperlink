@@ -1,98 +1,756 @@
-﻿<!DOCTYPE html>
-<html lang="zh">
+
+<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>项目列表</title>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            margin: 0;
-            padding: 20px;
-            background-color: #f0f2f5;
-            color: #333;
-            text-align: center;
-        }
-        .container {
-            max-width: 600px;
-            margin: 50px auto;
-            background-color: #ffffff;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        }
-        h1 {
-            color: #1a73e8;
-            margin-bottom: 30px;
-            font-size: 2em;
-            border-bottom: 2px solid #eee;
-            padding-bottom: 10px;
-        }
-        .project-list {
-            list-style: none;
-            padding: 0;
-        }
-        .project-list li {
-            margin-bottom: 15px;
-        }
-        .project-list a {
-            display: block;
-            padding: 15px 20px;
-            text-decoration: none;
-            color: #ffffff;
-            background-color: #4285f4;
-            border-radius: 8px;
-            transition: background-color 0.3s, transform 0.1s;
-            font-weight: bold;
-            font-size: 1.1em;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        }
-        .project-list a:hover {
-            background-color: #3b78e7;
-            transform: translateY(-2px);
-        }
-        .project-list a:active {
-            transform: translateY(0);
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
-        }
-        /* 为不同的项目添加一些颜色区分 */
-        .project-list li:nth-child(1) a { background-color: #ea4335; } /* 贪吃蛇 */
-        .project-list li:nth-child(2) a { background-color: #fbbc05; } /* 星球大战 */
-        .project-list li:nth-child(3) a { background-color: #34a853; } /* 智绘计算器 */
-        .project-list li:nth-child(4) a { background-color: #4285f4; } /* 中国象棋 */
-        .project-list li:nth-child(5) a { background-color: #7c4dff; } /* 五子棋 */
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="YcMister - Personal Project Hub. Explore games, AI experiments and creative tools.">
+<title>YcMister | Project Hub</title>
+
+<style>
+:root {
+  --bg: #0b1020;
+  --card: rgba(24, 34, 57, .78);
+  --text: #f1f5ff;
+  --muted: #96a4c2;
+  --accent: #8295ff;
+  --border: rgba(255,255,255,.09);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Inter, "Segoe UI", "Microsoft YaHei",
+    sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 15% 10%,
+      rgba(86, 80, 210, .18), transparent 40%),
+    radial-gradient(ellipse at 90% 50%,
+      rgba(0, 180, 180, .10), transparent 38%),
+    var(--bg);
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Navigation */
+
+nav {
+  width: min(1150px, 92%);
+  margin: auto;
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  background: linear-gradient(90deg,#8ea2ff,#65e3d1);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+
+.nav-links a {
+  color: var(--muted);
+  font-size: 14px;
+  transition: .25s;
+}
+
+.nav-links a:hover {
+  color: white;
+}
+
+/* Hero */
+
+.hero {
+  text-align: center;
+  padding: 105px 20px 75px;
+}
+
+.hero-tag {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid rgba(130,149,255,.35);
+  border-radius: 30px;
+  background: rgba(130,149,255,.09);
+  color: #aab8ff;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(48px, 9vw, 88px);
+  font-weight: 850;
+  letter-spacing: -3px;
+  background: linear-gradient(
+    110deg, #ffffff 15%, #9caeff 55%, #66e8d3 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero h2 {
+  margin-top: 14px;
+  color: #c1cbe1;
+  font-size: clamp(17px, 3vw, 25px);
+  font-weight: 400;
+}
+
+.hero p {
+  max-width: 570px;
+  margin: 20px auto 30px;
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 13px;
+}
+
+.btn {
+  padding: 13px 24px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 650;
+  transition: .25s;
+}
+
+.btn-primary {
+  color: #10172b;
+  background: linear-gradient(100deg,#9aabff,#75e8d6);
+}
+
+.btn-secondary {
+  color: white;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.04);
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+/* Statistics */
+
+.stats {
+  width: min(750px, 90%);
+  margin: 10px auto 85px;
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: rgba(255,255,255,.025);
+  padding: 24px 10px;
+}
+
+.stat {
+  text-align: center;
+  border-right: 1px solid var(--border);
+}
+
+.stat:last-child {
+  border: none;
+}
+
+.stat strong {
+  display: block;
+  font-size: 28px;
+  color: #a6b5ff;
+}
+
+.stat span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Projects */
+
+.container {
+  width: min(1120px, 91%);
+  margin: auto;
+  padding-bottom: 100px;
+}
+
+.section-header {
+  margin-bottom: 28px;
+}
+
+.section-header h2 {
+  font-size: 29px;
+  margin-bottom: 9px;
+}
+
+.section-header p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.filters {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.filter {
+  padding: 9px 17px;
+  border-radius: 8px;
+  color: var(--muted);
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: .25s;
+}
+
+.filter.active,
+.filter:hover {
+  background: rgba(130,149,255,.17);
+  color: #c0ccff;
+  border-color: rgba(130,149,255,.5);
+}
+
+.search {
+  min-width: 210px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  outline: none;
+  background: rgba(255,255,255,.045);
+  color: white;
+}
+
+.search:focus {
+  border-color: var(--accent);
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.project-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 245px;
+  padding: 25px;
+  border-radius: 15px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  backdrop-filter: blur(14px);
+  transition: .3s;
+  overflow: hidden;
+  animation: appear .5s ease both;
+}
+
+.project-card::before {
+  content: "";
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  top: -80px;
+  right: -70px;
+  border-radius: 50%;
+  background: rgba(130,149,255,.13);
+  filter: blur(30px);
+}
+
+.project-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(130,149,255,.5);
+  box-shadow: 0 18px 45px rgba(0,0,0,.25);
+}
+
+.project-icon {
+  font-size: 37px;
+  margin-bottom: 19px;
+}
+
+.project-card h3 {
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.project-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  flex: 1;
+}
+
+.tags {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin: 17px 0;
+}
+
+.tag {
+  padding: 5px 9px;
+  font-size: 10px;
+  color: #aebdff;
+  border-radius: 5px;
+  background: rgba(130,149,255,.12);
+}
+
+.project-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #aabaff;
+  font-size: 13px;
+  font-weight: 650;
+  padding-top: 13px;
+  border-top: 1px solid var(--border);
+}
+
+.project-link span {
+  transition: .2s;
+}
+
+.project-card:hover .project-link span {
+  transform: translateX(5px);
+}
+
+.empty {
+  display: none;
+  color: var(--muted);
+  text-align: center;
+  padding: 40px;
+  grid-column: 1 / -1;
+}
+
+/* Footer */
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 35px 15px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 2.2;
+}
+
+footer a {
+  color: #aabaff;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+
+@media(max-width:850px) {
+  .project-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+@media(max-width:560px) {
+  nav {
+    height: 65px;
+  }
+
+  .nav-links {
+    gap: 13px;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+  }
+
+  .hero {
+    padding-top: 75px;
+  }
+
+  .hero h1 {
+    letter-spacing: -2px;
+  }
+
+  .stats {
+    margin-bottom: 60px;
+  }
+
+  .stat strong {
+    font-size: 23px;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbar {
+    flex-direction: column;
+  }
+
+  .search {
+    width: 100%;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+</style>
 </head>
+
 <body>
-    <div class="container">
-        <h1>🎮 项目列表 🚀</h1>
-        <ul class="project-list">
-            <li>
-                <a href="https://ycmister.github.io/SnakeDrive/" target="_blank">
-                    贪吃蛇 (SnakeDrive)
-                </a>
-            </li>
-            <li>
-                <a href="https://ycmister.github.io/StarWarsGame/" target="_blank">
-                    星球大战 (StarWarsGame)
-                </a>
-            </li>
-            <li>
-                <a href="https://ycmister.github.io/plotcalculator2/" target="_blank">
-                    智绘计算器 (PlotCalculator2)
-                </a>
-            </li>
-            <li>
-                <a href="https://ycmister.github.io/Chinese-chess/" target="_blank">
-                    中国象棋 (Chinese-chess)
-                </a>
-            </li>
-            <li>
-                <a href="https://ycmister.github.io/Gomoku/" target="_blank">
-                    五子棋 (Gomoku)
-                </a>
-            </li>
-        </ul>
+
+<nav>
+  <a href="#" class="logo">YcMister.</a>
+
+  <div class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#projects">Projects</a>
+    <a href="https://github.com/ycmister"
+       target="_blank" rel="noopener noreferrer">
+       GitHub ↗
+    </a>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="hero-tag">WELCOME TO MY DIGITAL WORLD</div>
+
+  <h1>YcMister</h1>
+
+  <h2>Ideas · Code · Creativity</h2>
+
+  <p>
+    Welcome to my personal project hub.
+    Here you can explore my games, AI experiments
+    and creative tools. Every project is a new
+    attempt to turn ideas into reality.
+  </p>
+
+  <div class="hero-buttons">
+    <a href="#projects" class="btn btn-primary">
+      Explore Projects ↓
+    </a>
+
+    <a href="https://github.com/ycmister"
+       target="_blank" rel="noopener noreferrer"
+       class="btn btn-secondary">
+      Visit GitHub ↗
+    </a>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat">
+    <strong>07</strong>
+    <span>Featured Projects</span>
+  </div>
+
+  <div class="stat">
+    <strong>03</strong>
+    <span>Categories</span>
+  </div>
+
+  <div class="stat">
+    <strong>∞</strong>
+    <span>Ideas</span>
+  </div>
+</div>
+
+<main class="container" id="projects">
+
+  <div class="section-header">
+    <h2>Featured Projects</h2>
+    <p>Explore my creations and experiments.</p>
+  </div>
+
+  <div class="toolbar">
+    <div class="filters">
+      <button class="filter active" data-category="all">
+        All
+      </button>
+      <button class="filter" data-category="games">
+        🎮 Games
+      </button>
+      <button class="filter" data-category="ai">
+        🤖 AI
+      </button>
+      <button class="filter" data-category="tools">
+        🛠 Tools
+      </button>
     </div>
+
+    <input
+      type="search"
+      id="search"
+      class="search"
+      placeholder="Search projects..."
+      aria-label="Search projects"
+    >
+  </div>
+
+  <div class="project-grid" id="projectGrid">
+
+    <!-- SnakePortal -->
+    <article class="project-card" data-category="games"
+      data-name="snakeportal snake portal">
+      <div class="project-icon">🐍</div>
+      <h3>SnakePortal</h3>
+      <p>
+        A portal for exploring snake-related projects
+        and interactive experiences.
+      </p>
+      <div class="tags">
+        <span class="tag">Portal</span>
+        <span class="tag">Web</span>
+      </div>
+      <a class="project-link"
+        href="https://ycmister.github.io/SnakePortal/"
+        target="_blank" rel="noopener noreferrer">
+        <span>Explore Project</span><span>↗</span>
+      </a>
+    </article>
+
+    <!-- StarWarsGame -->
+    <article class="project-card" data-category="games"
+      data-name="starwarsgame star wars">
+      <div class="project-icon">🚀</div>
+      <h3>StarWarsGame</h3>
+      <p>
+        Explore this Star Wars themed game project
+        and experience its gameplay.
+      </p>
+      <div class="tags">
+        <span class="tag">Game</span>
+        <span class="tag">Interactive</span>
+      </div>
+      <a class="project-link"
+        href="https://ycmister.github.io/StarWarsGame/"
+        target="_blank" rel="noopener noreferrer">
+        <span>Play Now</span><span>↗</span>
+      </a>
+    </article>
+
+    <!-- Plot Calculator -->
+    <article class="project-card" data-category="tools"
+      data-name="plotcalculator2 plot calculator calculator">
+      <div class="project-icon">📈</div>
+      <h3>Plot Calculator</h3>
+      <p>
+        A project focused on plotting and
+        mathematical calculations.
+      </p>
+      <div class="tags">
+        <span class="tag">Calculator</span>
+        <span class="tag">Math</span>
+      </div>
+      <a class="project-link"
+        href="https://ycmister.github.io/plotcalculator2/"
+        target="_blank" rel="noopener noreferrer">
+        <span>Open Tool</span><span>↗</span>
+      </a>
+    </article>
+
+    <!-- Chinese Chess -->
+    <article class="project-card" data-category="games"
+      data-name="chinese-chess chinese chess xiangqi">
+      <div class="project-icon">♟️</div>
+      <h3>Chinese Chess</h3>
+      <p>
+        A Chinese chess project. Visit the online
+        version and explore the game.
+      </p>
+      <div class="tags">
+        <span class="tag">Board Game</span>
+        <span class="tag">Strategy</span>
+      </div>
+      <a class="project-link"
+        href="https://ycmister.github.io/Chinese-chess/"
+        target="_blank" rel="noopener noreferrer">
+        <span>Play Now</span><span>↗</span>
+      </a>
+    </article>
+
+    <!-- Gomoku -->
+    <article class="project-card" data-category="games"
+      data-name="gomoku five in a row">
+      <div class="project-icon">⚫</div>
+      <h3>Gomoku</h3>
+      <p>
+        A Gomoku project based on the classic
+        five-in-a-row board game.
+      </p>
+      <div class="tags">
+        <span class="tag">Board Game</span>
+        <span class="tag">Strategy</span>
+      </div>
+      <a class="project-link"
+        href="https://ycmister.github.io/Gomoku/"
+        target="_blank" rel="noopener noreferrer">
+        <span>Play Now</span><span>↗</span>
+      </a>
+    </article>
+
+    <!-- Neural Snake -->
+    <article class="project-card" data-category="ai"
+      data-name="neural-snake neural snake">
+      <div class="project-icon">🧠</div>
+      <h3>Neural Snake</h3>
+      <p>
+        A snake-themed project with a neural
+        network or AI-oriented focus.
+      </p>
+      <div class="tags">
+        <span class="tag">AI</span>
+        <span class="tag">Snake</span>
+      </div>
+      <a class="project-link"
+        href="https://ycmister.github.io/Neural-Snake/"
+        target="_blank" rel="noopener noreferrer">
+        <span>Explore Project</span><span>↗</span>
+      </a>
+    </article>
+
+    <!-- Mini LLM -->
+    <article class="project-card" data-category="ai"
+      data-name="mini-llm mini llm language model">
+      <div class="project-icon">🤖</div>
+      <h3>Mini-LLM</h3>
+      <p>
+        A small-scale language model related project.
+        Explore its online demonstration.
+      </p>
+      <div class="tags">
+        <span class="tag">AI</span>
+        <span class="tag">LLM</span>
+      </div>
+      <a class="project-link"
+        href="https://ycmister.github.io/Mini-LLM/"
+        target="_blank" rel="noopener noreferrer">
+        <span>Explore Project</span><span>↗</span>
+      </a>
+    </article>
+
+    <div class="empty" id="empty">
+      No matching projects found.
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <p>Designed & Built by <strong>YcMister</strong></p>
+  <p>
+    <a href="https://github.com/ycmister"
+       target="_blank" rel="noopener noreferrer">
+      GitHub Profile ↗
+    </a>
+  </p>
+  <p>© <span id="year"></span> YcMister. All Rights Reserved.</p>
+</footer>
+
+<script>
+const filters = document.querySelectorAll(".filter");
+const cards = document.querySelectorAll(".project-card");
+const search = document.getElementById("search");
+const empty = document.getElementById("empty");
+
+let currentCategory = "all";
+
+function updateProjects() {
+  const keyword = search.value.trim().toLowerCase();
+  let visibleCount = 0;
+
+  cards.forEach(card => {
+    const category = card.dataset.category;
+    const name = card.dataset.name.toLowerCase();
+    const content = card.innerText.toLowerCase();
+
+    const categoryMatch =
+      currentCategory === "all" ||
+      category === currentCategory;
+
+    const searchMatch =
+      name.includes(keyword) ||
+      content.includes(keyword);
+
+    const show = categoryMatch && searchMatch;
+
+    card.style.display = show ? "flex" : "none";
+
+    if (show) visibleCount++;
+  });
+
+  empty.style.display =
+    visibleCount === 0 ? "block" : "none";
+}
+
+filters.forEach(button => {
+  button.addEventListener("click", () => {
+    filters.forEach(item =>
+      item.classList.remove("active")
+    );
+
+    button.classList.add("active");
+    currentCategory = button.dataset.category;
+
+    updateProjects();
+  });
+});
+
+search.addEventListener("input", updateProjects);
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+updateProjects();
+</script>
+
 </body>
 </html>
