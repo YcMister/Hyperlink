@@ -36,21 +36,12 @@ html {
 body {
     min-height: 100vh;
     width: 100%;
-    font-family: Inter, "Segoe UI", "Microsoft YaHei",
-        sans-serif;
+    font-family: Inter, "Segoe UI", "Microsoft YaHei", sans-serif;
     color: var(--text);
 
     background:
-        radial-gradient(
-            ellipse at 15% 10%,
-            rgba(86, 80, 210, .18),
-            transparent 40%
-        ),
-        radial-gradient(
-            ellipse at 90% 50%,
-            rgba(0, 180, 180, .10),
-            transparent 38%
-        ),
+        radial-gradient(ellipse at 15% 10%, rgba(86,80,210,.18), transparent 40%),
+        radial-gradient(ellipse at 90% 50%, rgba(0,180,180,.10), transparent 38%),
         var(--bg);
 
     overflow-x: hidden;
@@ -61,8 +52,7 @@ a {
     text-decoration: none;
 }
 
-button,
-input {
+button, input {
     font: inherit;
 }
 
@@ -113,7 +103,6 @@ nav {
     position: sticky;
     top: 0;
     z-index: 100;
-
     width: 100%;
     height: 78px;
 
@@ -139,12 +128,7 @@ nav {
     font-weight: 800;
     letter-spacing: 1px;
 
-    background: linear-gradient(
-        90deg,
-        #8ea2ff,
-        #65e3d1
-    );
-
+    background: linear-gradient(90deg, #8ea2ff, #65e3d1);
     background-clip: text;
     -webkit-background-clip: text;
     color: transparent;
@@ -180,14 +164,12 @@ nav {
 .hero {
     width: min(1050px, 92%);
     margin: auto;
-
     text-align: center;
     padding: 105px 20px 75px;
 }
 
 .hero-tag {
     display: inline-block;
-
     padding: 8px 16px;
     border: 1px solid rgba(130,149,255,.35);
     border-radius: 30px;
@@ -205,13 +187,7 @@ nav {
     font-weight: 850;
     letter-spacing: -3px;
 
-    background: linear-gradient(
-        110deg,
-        #ffffff 15%,
-        #9caeff 55%,
-        #66e8d3 100%
-    );
-
+    background: linear-gradient(110deg, #ffffff 15%, #9caeff 55%, #66e8d3 100%);
     background-clip: text;
     -webkit-background-clip: text;
     color: transparent;
@@ -227,7 +203,6 @@ nav {
 .hero p {
     max-width: 570px;
     margin: 20px auto 30px;
-
     color: var(--muted);
     line-height: 1.9;
     font-size: 14px;
@@ -244,7 +219,6 @@ nav {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
     padding: 13px 24px;
     border-radius: 9px;
 
@@ -255,11 +229,7 @@ nav {
 
 .btn-primary {
     color: #10172b;
-    background: linear-gradient(
-        100deg,
-        #9aabff,
-        #75e8d6
-    );
+    background: linear-gradient(100deg, #9aabff, #75e8d6);
 }
 
 .btn-secondary {
@@ -285,7 +255,6 @@ nav {
 
     border: 1px solid var(--border);
     border-radius: 15px;
-
     background: rgba(255,255,255,.025);
     padding: 24px 10px;
 }
@@ -343,7 +312,6 @@ nav {
     align-items: center;
     gap: 15px;
     flex-wrap: wrap;
-
     margin-bottom: 30px;
 }
 
@@ -355,7 +323,6 @@ nav {
 
 .filter {
     padding: 9px 17px;
-
     color: var(--muted);
     background: rgba(255,255,255,.04);
 
@@ -380,8 +347,8 @@ nav {
 
     border-radius: 8px;
     border: 1px solid var(--border);
-
     outline: none;
+
     background: rgba(255,255,255,.045);
     color: white;
 }
@@ -406,7 +373,6 @@ nav {
 
 .project-card {
     position: relative;
-
     display: flex;
     flex-direction: column;
 
@@ -428,7 +394,6 @@ nav {
 
 .project-card::before {
     content: "";
-
     position: absolute;
     width: 150px;
     height: 150px;
@@ -439,15 +404,12 @@ nav {
     border-radius: 50%;
     background: rgba(130,149,255,.13);
     filter: blur(30px);
-
     pointer-events: none;
 }
 
 .project-card:hover {
     transform: translateY(-7px);
-
     border-color: rgba(130,149,255,.5);
-
     box-shadow: 0 18px 45px rgba(0,0,0,.25);
 }
 
@@ -478,17 +440,14 @@ nav {
 .tag {
     padding: 5px 9px;
     font-size: 10px;
-
     color: #aebdff;
     border-radius: 5px;
-
     background: rgba(130,149,255,.12);
 }
 
 .project-actions {
     display: flex;
     gap: 9px;
-
     padding-top: 13px;
     border-top: 1px solid var(--border);
 }
@@ -496,14 +455,12 @@ nav {
 .project-actions a {
     flex: 1;
     min-width: 0;
-
     text-align: center;
     padding: 10px 5px;
 
     border-radius: 7px;
     font-size: 12px;
     font-weight: 650;
-
     transition: .2s;
 }
 
@@ -527,10 +484,8 @@ nav {
 
 .empty {
     display: none;
-
     color: var(--muted);
     text-align: center;
-
     padding: 40px;
     grid-column: 1 / -1;
 }
@@ -545,7 +500,6 @@ nav {
 
     border: 1px solid var(--border);
     border-radius: 15px;
-
     background: rgba(255,255,255,.025);
 }
 
@@ -569,13 +523,11 @@ nav {
 
 .about-links a {
     padding: 10px 15px;
-
     color: #aabaff;
     font-size: 13px;
 
     border: 1px solid var(--border);
     border-radius: 8px;
-
     transition: .25s;
 }
 
@@ -626,7 +578,6 @@ footer .footer-logo {
 
 /* ==============================
    11. 平板适配
-   保留原版视觉风格
 ============================== */
 
 @media (min-width: 601px) and (max-width: 900px) {
@@ -646,7 +597,6 @@ footer .footer-logo {
     .project-card {
         min-width: 0;
     }
-
 }
 
 /* ==============================
@@ -769,7 +719,6 @@ footer .footer-logo {
     footer {
         padding: 30px 15px;
     }
-
 }
 
 /* ==============================
@@ -801,7 +750,6 @@ footer .footer-logo {
     .project-actions a {
         font-size: 11px;
     }
-
 }
 
 /* ==============================
@@ -817,7 +765,6 @@ footer .footer-logo {
         animation: none !important;
         transition: none !important;
     }
-
 }
 
 </style>
@@ -833,10 +780,7 @@ footer .footer-logo {
     <div class="light three"></div>
 </div>
 
-
-<!-- ==============================
-     顶部导航
-============================== -->
+<!-- 顶部导航 -->
 
 <nav>
     <div class="nav-inner">
@@ -848,9 +792,7 @@ footer .footer-logo {
         <div class="nav-links">
 
             <a href="#home">首页</a>
-
             <a href="#projects">项目</a>
-
             <a href="#about">关于</a>
 
             <a
@@ -863,14 +805,10 @@ footer .footer-logo {
             </a>
 
         </div>
-
     </div>
 </nav>
 
-
-<!-- ==============================
-     首页
-============================== -->
+<!-- 首页 -->
 
 <header class="hero" id="home">
 
@@ -904,18 +842,14 @@ footer .footer-logo {
         </a>
 
     </div>
-
 </header>
 
-
-<!-- ==============================
-     数据统计
-============================== -->
+<!-- 数据统计 -->
 
 <div class="stats">
 
     <div class="stat">
-        <strong>07</strong>
+        <strong>09</strong>
         <span>精选项目</span>
     </div>
 
@@ -931,10 +865,7 @@ footer .footer-logo {
 
 </div>
 
-
-<!-- ==============================
-     项目展示
-============================== -->
+<!-- 项目展示 -->
 
 <main class="container" id="projects">
 
@@ -948,38 +879,25 @@ footer .footer-logo {
 
     </div>
 
-
     <!-- 分类和搜索 -->
 
     <div class="toolbar">
 
         <div class="filters">
 
-            <button
-                class="filter active"
-                data-category="all"
-            >
+            <button class="filter active" data-category="all">
                 全部
             </button>
 
-            <button
-                class="filter"
-                data-category="games"
-            >
+            <button class="filter" data-category="games">
                 🎮 游戏
             </button>
 
-            <button
-                class="filter"
-                data-category="ai"
-            >
+            <button class="filter" data-category="ai">
                 🤖 人工智能
             </button>
 
-            <button
-                class="filter"
-                data-category="tools"
-            >
+            <button class="filter" data-category="tools">
                 🛠 工具
             </button>
 
@@ -995,13 +913,11 @@ footer .footer-logo {
 
     </div>
 
-
     <!-- 项目卡片 -->
 
     <div class="project-grid" id="projectGrid">
 
-
-        <!-- SnakePortal -->
+        <!-- 1. SnakePortal -->
 
         <article
             class="project-card"
@@ -1024,30 +940,24 @@ footer .footer-logo {
 
             <div class="project-actions">
 
-                <a
-                    class="demo-link"
-                    href="https://ycmister.github.io/SnakePortal/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
+                <a class="demo-link"
+                   href="https://ycmister.github.io/SnakePortal/"
+                   target="_blank"
+                   rel="noopener noreferrer">
                     在线体验 ↗
                 </a>
 
-                <a
-                    class="code-link"
-                    href="https://github.com/ycmister/SnakePortal"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
+                <a class="code-link"
+                   href="https://github.com/ycmister/SnakePortal"
+                   target="_blank"
+                   rel="noopener noreferrer">
                     查看源码
                 </a>
 
             </div>
-
         </article>
 
-
-        <!-- StarWarsGame -->
+        <!-- 2. StarWarsGame -->
 
         <article
             class="project-card"
@@ -1070,30 +980,24 @@ footer .footer-logo {
 
             <div class="project-actions">
 
-                <a
-                    class="demo-link"
-                    href="https://ycmister.github.io/StarWarsGame/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
+                <a class="demo-link"
+                   href="https://ycmister.github.io/StarWarsGame/"
+                   target="_blank"
+                   rel="noopener noreferrer">
                     开始体验 ↗
                 </a>
 
-                <a
-                    class="code-link"
-                    href="https://github.com/ycmister/StarWarsGame"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
+                <a class="code-link"
+                   href="https://github.com/ycmister/StarWarsGame"
+                   target="_blank"
+                   rel="noopener noreferrer">
                     查看源码
                 </a>
 
             </div>
-
         </article>
 
-
-        <!-- Plot Calculator -->
+        <!-- 3. Plot Calculator -->
 
         <article
             class="project-card"
@@ -1116,30 +1020,24 @@ footer .footer-logo {
 
             <div class="project-actions">
 
-                <a
-                    class="demo-link"
-                    href="https://ycmister.github.io/plotcalculator2/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
+                <a class="demo-link"
+                   href="https://ycmister.github.io/plotcalculator2/"
+                   target="_blank"
+                   rel="noopener noreferrer">
                     打开工具 ↗
                 </a>
 
-                <a
-                    class="code-link"
-                    href="https://github.com/ycmister/plotcalculator2"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
+                <a class="code-link"
+                   href="https://github.com/ycmister/plotcalculator2"
+                   target="_blank"
+                   rel="noopener noreferrer">
                     查看源码
                 </a>
 
             </div>
-
         </article>
 
-
-        <!-- Chinese Chess -->
+        <!-- 4. Chinese Chess -->
 
         <article
             class="project-card"
@@ -1162,30 +1060,24 @@ footer .footer-logo {
 
             <div class="project-actions">
 
-                <a
-                    class="demo-link"
-                    href="https://ycmister.github.io/Chinese-chess/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
+                <a class="demo-link"
+                   href="https://ycmister.github.io/Chinese-chess/"
+                   target="_blank"
+                   rel="noopener noreferrer">
                     开始体验 ↗
                 </a>
 
-                <a
-                    class="code-link"
-                    href="https://github.com/ycmister/Chinese-chess"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
+                <a class="code-link"
+                   href="https://github.com/ycmister/Chinese-chess"
+                   target="_blank"
+                   rel="noopener noreferrer">
                     查看源码
                 </a>
 
             </div>
-
         </article>
 
-
-        <!-- Gomoku -->
+        <!-- 5. Gomoku -->
 
         <article
             class="project-card"
@@ -1208,30 +1100,64 @@ footer .footer-logo {
 
             <div class="project-actions">
 
-                <a
-                    class="demo-link"
-                    href="https://ycmister.github.io/Gomoku/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
+                <a class="demo-link"
+                   href="https://ycmister.github.io/Gomoku/"
+                   target="_blank"
+                   rel="noopener noreferrer">
                     开始体验 ↗
                 </a>
 
-                <a
-                    class="code-link"
-                    href="https://github.com/ycmister/Gomoku"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
+                <a class="code-link"
+                   href="https://github.com/ycmister/Gomoku"
+                   target="_blank"
+                   rel="noopener noreferrer">
                     查看源码
                 </a>
 
             </div>
-
         </article>
 
+        <!-- 6. Majiang -->
 
-        <!-- Neural Snake -->
+        <article
+            class="project-card"
+            data-category="games"
+            data-name="majiang 麻将 麻将游戏"
+        >
+
+            <div class="project-icon">🀄</div>
+
+            <h3>麻将 Majiang</h3>
+
+            <p>
+                麻将主题游戏项目，体验经典麻将玩法。
+            </p>
+
+            <div class="tags">
+                <span class="tag">麻将</span>
+                <span class="tag">棋牌游戏</span>
+            </div>
+
+            <div class="project-actions">
+
+                <a class="demo-link"
+                   href="https://ycmister.github.io/majiang/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    开始体验 ↗
+                </a>
+
+                <a class="code-link"
+                   href="https://github.com/ycmister/majiang"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    查看源码
+                </a>
+
+            </div>
+        </article>
+
+        <!-- 7. Neural Snake -->
 
         <article
             class="project-card"
@@ -1254,30 +1180,24 @@ footer .footer-logo {
 
             <div class="project-actions">
 
-                <a
-                    class="demo-link"
-                    href="https://ycmister.github.io/Neural-Snake/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
+                <a class="demo-link"
+                   href="https://ycmister.github.io/Neural-Snake/"
+                   target="_blank"
+                   rel="noopener noreferrer">
                     在线体验 ↗
                 </a>
 
-                <a
-                    class="code-link"
-                    href="https://github.com/ycmister/Neural-Snake"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
+                <a class="code-link"
+                   href="https://github.com/ycmister/Neural-Snake"
+                   target="_blank"
+                   rel="noopener noreferrer">
                     查看源码
                 </a>
 
             </div>
-
         </article>
 
-
-        <!-- Mini-LLM -->
+        <!-- 8. Mini-LLM -->
 
         <article
             class="project-card"
@@ -1300,32 +1220,68 @@ footer .footer-logo {
 
             <div class="project-actions">
 
-                <a
-                    class="demo-link"
-                    href="https://ycmister.github.io/Mini-LLM/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
+                <a class="demo-link"
+                   href="https://ycmister.github.io/Mini-LLM/"
+                   target="_blank"
+                   rel="noopener noreferrer">
                     在线体验 ↗
                 </a>
 
-                <a
-                    class="code-link"
-                    href="https://github.com/ycmister/Mini-LLM"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
+                <a class="code-link"
+                   href="https://github.com/ycmister/Mini-LLM"
+                   target="_blank"
+                   rel="noopener noreferrer">
                     查看源码
                 </a>
 
             </div>
-
         </article>
 
+        <!-- 9. WebOS 手机项目 -->
+
+        <article
+            class="project-card"
+            data-category="tools"
+            data-name="webos 手机 手机系统 移动设备"
+        >
+
+            <div class="project-icon">📱</div>
+
+            <h3>WebOS</h3>
+
+            <p>
+                手机主题项目，探索移动设备上的交互体验与功能。
+            </p>
+
+            <div class="tags">
+                <span class="tag">手机</span>
+                <span class="tag">移动端</span>
+                <span class="tag">Web</span>
+            </div>
+
+            <div class="project-actions">
+
+                <a class="demo-link"
+                   href="https://ycmister.github.io/WebOS/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    在线体验 ↗
+                </a>
+
+                <a class="code-link"
+                   href="https://github.com/ycmister/WebOS"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    查看源码
+                </a>
+
+            </div>
+        </article>
 
         <!-- 搜索无结果 -->
 
         <div class="empty" id="empty">
+
             <div style="font-size:36px;margin-bottom:12px;">
                 🔍
             </div>
@@ -1333,10 +1289,10 @@ footer .footer-logo {
             <h3>没有找到相关项目</h3>
 
             <p>换一个关键词试试看吧。</p>
+
         </div>
 
     </div>
-
 
     <!-- 关于我 -->
 
@@ -1371,10 +1327,7 @@ footer .footer-logo {
 
 </main>
 
-
-<!-- ==============================
-     页脚
-============================== -->
+<!-- 页脚 -->
 
 <footer>
 
@@ -1403,10 +1356,7 @@ footer .footer-logo {
 
 </footer>
 
-
-<!-- ==============================
-     JavaScript 功能
-============================== -->
+<!-- JavaScript 功能 -->
 
 <script>
 
@@ -1420,11 +1370,9 @@ const search = document.getElementById("search");
 
 const empty = document.getElementById("empty");
 
-
 // 当前分类
 
 let currentCategory = "all";
-
 
 // 项目筛选和搜索
 
@@ -1474,7 +1422,6 @@ function updateProjects() {
 
 }
 
-
 // 分类按钮事件
 
 filters.forEach(button => {
@@ -1495,17 +1442,14 @@ filters.forEach(button => {
 
 });
 
-
 // 搜索框事件
 
 search.addEventListener("input", updateProjects);
-
 
 // 自动更新年份
 
 document.getElementById("year").textContent =
     new Date().getFullYear();
-
 
 // 初始化
 
